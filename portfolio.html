@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>パン屋の販売自動化システム — ポートフォリオ</title>
+  <style>
+    /* リセット & ベース */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#f59e0b; --glass: rgba(255,255,255,0.04);
+      --max-w:1000px;
+      font-family: "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071024, #0b1220);color:#e6eef8}
+    a{color:var(--accent);text-decoration:none}
+    .wrap{max-width:var(--max-w);margin:40px auto;padding:28px}
+
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#111827, #0b2440);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    h1{margin:0;font-size:24px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    main{margin-top:22px;display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media (max-width:900px){main{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .section-title h2{margin:0;font-size:16px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* 概要テキスト */
+    .overview p{line-height:1.8;color:#dbe9ff}
+    .feature{margin-top:12px;padding:12px;border-radius:8px;background:var(--glass);}
+    .feature h3{margin:0 0 6px;font-size:15px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* 成果リスト */
+    .results{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
+
+    /* サイドバー */
+    aside{position:relative}
+    .meta{display:flex;flex-direction:column;gap:10px}
+    .meta .box{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    .tech-list{display:flex;flex-wrap:wrap;gap:8px}
+
+    pre{background:#071029;padding:12px;border-radius:8px;color:#bfe3ff;overflow:auto;font-size:13px}
+
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">PAIN</div>
+      <div>
+        <h1>パン屋の販売自動化システム</h1>
+        <p class="lead">Google Apps Script・Excel Online を使い、アナログ運用を自動化してロス・手間を削減した実装の紹介</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card overview">
+        <div class="section-title">
+          <h2>しおり：プロジェクト概要</h2>
+          <span class="muted">公開用ポートフォリオ向け</span>
+        </div>
+
+        <p>
+          本プロジェクトは、現在勤務しているパン屋の手作業で行っていた「販売予測」「予約管理」「残数管理」をデジタル化し、自動化した事例です。
+          目的は「廃棄ロスの削減」「店舗間の欠品・過剰在庫の低減」「スタッフの業務工数削減」です。
+        </p>
+
+        <div class="feature">
+          <h3>販売予測（Google Apps Script）</h3>
+          <p>
+            - 明日の天気APIと祝日API（平日／土日祝判定）を組み合わせ、過去3週間の売上データを利用して<br>
+            - スプレッドシート上に翌日のパン別販売予測を自動出力します。
+            結果、アナログ推定より精度が上がり、パンの廃棄量が減少、発注・製造の無駄を削減しました。
+          </p><br><a href="https://docs.google.com/spreadsheets/d/1fttWBitRE9rVM7VTnbZe5rdTmMAkOQ4a22UlY0BTmeI/edit?usp=sharing" target="_blank">▶ 販売予測表はこちら</a>
+        </div>
+
+        <div class="feature">
+          <h3>予約表（Excel Online）</h3>
+          <p>
+            - 各5店舗の予約情報をExcel Onlineで一元管理し、工房へリアルタイムに共有します。<br>
+            - iPadでも入力しやすい表示を心がけ、製造に時間のかかるパンは前日予約不可にするなど、条件付き書式でセルを赤／黄に変えて受付ミスを防止。
+            結果として予約ミス・修正工数が大幅に減少しました。
+          </p><br><a href="https://1drv.ms/x/c/482488169c283b14/IQCvinEKsRsZRYZRn93rUkoZAU4yZKFlwDLyczBd0XyYXOs?e=g81z5L" target="_blank">▶ 予約表はこちら</a>
+        </div>
+
+        <div class="feature">
+          <h3>残数管理（Excel Online）</h3>
+          <p>
+            - 各店舗の残数をリアルタイムで記録・共有。いつ何本余ったかの履歴も取得でき、集計が容易に。<br>
+            - 在庫が余っている店舗から不足している店舗へ配送でリバランスできるようになり、売上機会の損失を削減しました。
+          </p><br><a href="https://1drv.ms/x/c/482488169c283b14/IQCSPhb-5OpRSr-GdTZ4WrGxAcowlqYjd7--qVG-nu0kAFU?e=HqMiSG" target="_blank">▶ 残数管理表はこちら</a>
+        </div>
+
+        <div class="results">
+          <div class="chip">成果：廃棄ロス削減</div>
+          <div class="chip">成果：予約ミス削減・業務工数低減</div>
+          <div class="chip">成果：店舗間補充で機会ロス改善</div>
+        </div>
+
+        <h2 style="margin-top:18px;font-size:16px">技術的ポイント</h2>
+        <ul style="color:var(--muted);line-height:1.8">
+          <li>Google Apps Script を用いた天気API・祝日API連携、スプレッドシートへの自動出力</li>
+          <li>Excel Online（Office 365）でのリアルタイム共有と条件付き書式を活用したUI改善</li>
+          <li>モバイル端末（iPad）での入力しやすさを考慮したレイアウト設計</li>
+        </ul>
+
+        <h2 style="margin-top:18px;font-size:16px">プロジェクトから伝えたいこと</h2>
+        <p style="color:var(--muted);line-height:1.7">
+          技術を使って現場の業務を "まずは小さく自動化" することで、短期間に目に見える改善を出すことができます。
+          このプロジェクトでは、フルスクラッチではなく既存ツール（GAS・Excel Online）を活用して素早く成果を出した点に価値があります。
+        </p>
+
+      </section>
+
+      <aside>
+        <div class="card meta">
+          <div class="box">
+            <div class="section-title">
+              <h2>技術スタック</h2>
+            </div>
+            <div class="tech-list" style="margin-top:8px">
+              <span class="chip">Google Apps Script</span>
+              <span class="chip">Google Sheets API</span>
+              <span class="chip">Excel Online（Office365）</span>
+              <span class="chip">REST API（天気・祝日）</span>
+              <span class="chip">HTML / CSS（このページ）</span>
+            </div>
+          </div>
+
+          <div class="box" style="margin-top:10px">
+            <div class="section-title"><h2>成果（要約）</h2></div>
+            <p class="muted" style="margin-top:8px">廃棄ロスの削減、予約ミスの減少、店舗間での在庫最適化を実現。顧客満足と運用効率に貢献。</p>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <footer class="card" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>連絡先：</strong> syukatsu7233@gmail.com
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
